@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudoku con facce</title>
+<meta name="description" content="Il sudoku classico, con nove facce di amici al posto dei numeri.">
+<meta name="theme-color" content="#55b9f3">
+<link rel="icon" href="facce/1.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Sudoku con facce</h1>
+      <p id="messaggio" role="status"></p>
+    </div>
+    <button id="apri-nuova" class="tasto" type="button">Nuova partita</button>
+  </header>
+
+  <div id="griglia" role="group" aria-label="Griglia del sudoku"></div>
+
+  <section class="pannello" aria-label="Mosse">
+    <div id="facce"></div>
+    <div class="strumenti">
+      <button id="annulla" class="tasto" type="button">Annulla</button>
+      <button id="appunti" class="tasto" type="button" aria-pressed="false">Appunti</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="finestra" aria-labelledby="finestra-titolo">
+  <div id="festa" hidden></div>
+  <h2 id="finestra-titolo">Nuova partita</h2>
+  <p id="finestra-testo"></p>
+  <div class="scelte">
+    <button class="tasto" type="button" data-livello="facile">Facile</button>
+    <button class="tasto" type="button" data-livello="medio">Medio</button>
+    <button class="tasto" type="button" data-livello="difficile">Difficile</button>
+  </div>
+  <div class="altre">
+    <button id="ricomincia" type="button">Ricomincia questo schema</button>
+    <button id="chiudi" type="button">Torna alla partita</button>
+  </div>
+</dialog>
+
+<script src="facce.js"></script>
+<script src="sudoku.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

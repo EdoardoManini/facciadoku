@@ -1,0 +1,189 @@
+@font-face {
+  font-family: "Bagel Fat One";
+  src: url("font/bagel-fat-one.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("font/figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --cielo: #55b9f3;      /* sfondo della pagina */
+  --carta: #ffffff;      /* caselle */
+  --inchiostro: #10254f; /* testo e linee forti */
+  --linea: #a9bdd6;      /* linee sottili */
+  --zona: #dff1fd;       /* riga, colonna e riquadro della casella scelta */
+  --scelta: #ffd900;     /* casella scelta e facce uguali */
+  --errore: #e0202b;
+  --lato: clamp(280px, min(100vw - 24px, 100svh - 292px), 620px);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--cielo);
+  color: var(--inchiostro);
+  font: 500 16px/1.4 "Figtree", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+main {
+  width: var(--lato);
+  margin: 0 auto;
+  padding: 10px 0 16px;
+  display: grid;
+  gap: 10px;
+}
+
+/* Testata */
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+h1, h2 { margin: 0; font: 400 1.5rem/1.05 "Bagel Fat One", "Figtree", sans-serif; text-wrap: balance; }
+#messaggio { margin: 2px 0 0; font-size: 14px; line-height: 1.25; }
+
+/* Tasti */
+button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--inchiostro); outline-offset: 2px; }
+.tasto {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 2px solid var(--inchiostro);
+  border-radius: 22px;
+  background: var(--carta);
+  font-weight: 700;
+  line-height: 1.1;
+}
+.tasto:active { background: var(--zona); }
+.tasto:disabled { background: none; opacity: .55; cursor: default; }
+.tasto[aria-pressed="true"] { background: var(--inchiostro); color: var(--carta); }
+header .tasto { flex: none; }
+
+/* Griglia: 9 riquadri da 9 caselle */
+#griglia {
+  width: var(--lato);
+  height: var(--lato);
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  background: var(--inchiostro);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.riquadro {
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--linea);
+}
+.casella {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--carta);
+  overflow: hidden;
+}
+.casella:focus-visible { outline: none; }
+.casella img, #facce img, #festa img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.casella.zona { background: var(--zona); }
+
+/* Le facce messe da chi gioca sono "attaccate" un po' più piccole di quelle fisse */
+.casella.mia > img { position: absolute; inset: 7%; width: 86%; height: 86%; border-radius: 22%; }
+
+/* Cornici sopra le foto */
+.casella::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.casella.uguale::after { box-shadow: inset 0 0 0 3px var(--scelta); }
+.casella.scelta { background: #fff3a3; }
+.casella.scelta::after { box-shadow: inset 0 0 0 2px var(--inchiostro), inset 0 0 0 5px var(--scelta); }
+.casella.sbagliata { background: var(--errore); }
+.casella.sbagliata::after {
+  box-shadow: inset 0 0 0 4px var(--errore);
+  background:
+    linear-gradient(45deg, transparent 46%, var(--errore) 46% 54%, transparent 54%),
+    linear-gradient(-45deg, transparent 46%, var(--errore) 46% 54%, transparent 54%);
+}
+.casella.sbagliata.scelta::after { box-shadow: inset 0 0 0 4px var(--scelta), inset 0 0 0 7px var(--errore); }
+.casella.scossa { animation: scossa .3s; }
+@keyframes scossa { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* Appunti: ogni faccia ha sempre lo stesso posto nella casella */
+.appunti {
+  position: absolute;
+  inset: 5%;
+  display: grid;
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 1px;
+}
+.appunti img { border-radius: 2px; min-height: 0; }
+.scelta > .appunti { inset: 3px; }
+.scelta:has(.appunti)::after { box-shadow: inset 0 0 0 2px var(--inchiostro); }
+
+/* Barra delle facce */
+.pannello { display: grid; gap: 10px; }
+#facce { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.faccia, .cancella {
+  height: clamp(52px, calc(var(--lato) / 5 - 8px), 76px);
+  padding: 0;
+  border: 2px solid var(--inchiostro);
+  border-radius: 12px;
+  background: var(--carta);
+  overflow: hidden;
+}
+.faccia:active { border-color: var(--scelta); }
+.faccia:disabled { cursor: default; opacity: .3; }
+.cancella { font-size: 14px; font-weight: 700; }
+.cancella:active { background: var(--zona); }
+.con-appunti #facce img { width: 56%; height: 56%; margin: auto; border-radius: 6px; }
+.strumenti { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Finestra: nuova partita e vittoria */
+dialog {
+  width: min(360px, 100vw - 32px);
+  padding: 24px;
+  border: 3px solid var(--inchiostro);
+  border-radius: 20px;
+  background: var(--carta);
+  color: inherit;
+}
+dialog::backdrop { background: rgb(16 37 79 / .6); }
+#finestra-testo { margin: 8px 0 16px; }
+.scelte { display: grid; gap: 8px; }
+.scelte .tasto:hover { background: var(--scelta); }
+.altre { display: grid; margin-top: 8px; }
+.altre button { min-height: 44px; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#festa { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); margin: 6px 0 18px; }
+#festa img { height: auto; aspect-ratio: 1; animation: salto .5s ease-in-out calc(var(--n) * 70ms) 3 alternate; }
+@keyframes salto { to { transform: translateY(-14px); } }
+
+/* Schermi larghi: griglia a sinistra, tutto il resto a destra */
+@media (min-width: 760px) {
+  :root { --lato: clamp(340px, min(100vw - 340px, 100svh - 48px), 680px); }
+  main {
+    width: auto;
+    min-height: 100svh;
+    padding: 24px 0;
+    grid-template: auto auto / var(--lato) 260px;
+    justify-content: center;
+    align-content: center;
+    gap: 20px 32px;
+  }
+  header { grid-area: 1 / 2; flex-direction: column; align-items: stretch; align-self: end; }
+  h1 { font-size: 2.6rem; }
+  #messaggio { margin-top: 10px; font-size: 16px; min-height: 2.8em; }
+  #griglia { grid-area: 1 / 1 / span 2; }
+  .pannello { grid-area: 2 / 2; align-self: start; }
+  #facce { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .faccia { height: auto; aspect-ratio: 1; }
+  .cancella { grid-column: 1 / -1; height: 44px; font-size: 16px; border-radius: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
