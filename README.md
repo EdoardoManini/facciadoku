@@ -2,7 +2,7 @@
 
 Il sudoku classico, con le facce di nove amici al posto dei numeri da 1 a 9.
 
-Si gioca qui: https://edoardomanini.github.io/sudoku-con-facce/
+Si gioca qui: https://edoardomanini.github.io/facciadoku/
 
 - Schemi casuali, sempre con una sola soluzione, in tre livelli: facile, medio, difficile
 - La faccia sbagliata viene segnalata subito
