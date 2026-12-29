@@ -2,7 +2,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const NOMI_LIVELLI = { facile: "Facile", medio: "Medio", difficile: "Difficile" };
-  const CHIAVE = "sudoku-con-facce";
+  const CHIAVE = "facciadoku";
 
   let partita = null;   // { livello, schema, soluzione, valori, appunti }
   let scelta = -1;      // casella scelta, 0..80

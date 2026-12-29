@@ -1,4 +1,4 @@
-# Sudoku con facce
+# Facciadoku
 
 Il sudoku classico, con le facce di nove amici al posto dei numeri da 1 a 9.
 
